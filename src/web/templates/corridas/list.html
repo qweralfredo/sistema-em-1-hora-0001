@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Corridas - Sistema de Corridas{% endblock %}
+
+{% block page_title %}Corridas{% endblock %}
+{% block page_subtitle %}Gestão de corridas{% endblock %}
+
+{% block breadcrumb %}
+<li><a href="{{ url_for('index') }}"><i class="fa fa-dashboard"></i> Home</a></li>
+<li class="active">Corridas</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xs-12">
+        <div class="box">
+            <div class="box-header">
+                <h3 class="box-title">Lista de Corridas</h3>
+                <div class="box-tools">
+                    <a href="{{ url_for('corridas_create') }}" class="btn btn-primary btn-sm">
+                        <i class="fa fa-plus"></i> Nova Corrida
+                    </a>
+                </div>
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body table-responsive no-padding">
+                <table class="table table-hover">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Data/Hora</th>
+                        <th>Percurso</th>
+                        <th>Tipo</th>
+                        <th>Categoria</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                    {% for corrida in corridas %}
+                    <tr>
+                        <td><strong>{{ corrida.nome }}</strong></td>
+                        <td>{{ corrida.data_hora_inicio.strftime('%d/%m/%Y %H:%M') if corrida.data_hora_inicio else 'N/A' }}</td>
+                        <td>{{ corrida.percurso_nome }}</td>
+                        <td>
+                            {% if corrida.tipo_corrida == 'Sprint' %}
+                                <span class="badge bg-red">{{ corrida.tipo_corrida }}</span>
+                            {% elif corrida.tipo_corrida == 'Endurance' %}
+                                <span class="badge bg-orange">{{ corrida.tipo_corrida }}</span>
+                            {% elif corrida.tipo_corrida == 'Trial' %}
+                                <span class="badge bg-green">{{ corrida.tipo_corrida }}</span>
+                            {% else %}
+                                <span class="badge bg-blue">{{ corrida.tipo_corrida }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if corrida.categoria == 'Elite' %}
+                                <span class="label label-danger">{{ corrida.categoria }}</span>
+                            {% elif corrida.categoria == 'Profissional' %}
+                                <span class="label label-warning">{{ corrida.categoria }}</span>
+                            {% elif corrida.categoria == 'Intermediário' %}
+                                <span class="label label-info">{{ corrida.categoria }}</span>
+                            {% else %}
+                                <span class="label label-success">{{ corrida.categoria }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if corrida.status == 'PLANEJADA' %}
+                                <span class="label label-default">Planejada</span>
+                            {% elif corrida.status == 'INSCRICOES_ABERTAS' %}
+                                <span class="label label-info">Inscrições Abertas</span>
+                            {% elif corrida.status == 'EM_ANDAMENTO' %}
+                                <span class="label label-warning">Em Andamento</span>
+                            {% elif corrida.status == 'FINALIZADA' %}
+                                <span class="label label-success">Finalizada</span>
+                            {% else %}
+                                <span class="label label-danger">{{ corrida.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="btn btn-xs btn-info" title="Visualizar">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                            <button class="btn btn-xs btn-warning" title="Editar">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button class="btn btn-xs btn-success" title="Participações">
+                                <i class="fa fa-users"></i>
+                            </button>
+                            <button class="btn btn-xs btn-danger" title="Excluir">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            <p class="text-muted">
+                                <i class="fa fa-info-circle"></i>
+                                Nenhuma corrida cadastrada ainda.
+                                <a href="{{ url_for('corridas_create') }}">Clique aqui para cadastrar a primeira corrida.</a>
+                            </p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+</div>
+{% endblock %}

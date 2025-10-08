@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+.form-container {
+    max-width: 800px;
+}
+.required-field::after {
+    content: " *";
+    color: red;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="box box-primary form-container">
+            <div class="box-header with-border">
+                <h3 class="box-title">{{ title }}</h3>
+            </div>
+            <!-- /.box-header -->
+            
+            <form role="form" method="POST">
+                {{ form.hidden_tag() }}
+                <div class="box-body">
+                    {% block form_content %}{% endblock %}
+                </div>
+                <!-- /.box-body -->
+
+                <div class="box-footer">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-save"></i> Salvar
+                    </button>
+                    <a href="{% block back_url %}{{ url_for('index') }}{% endblock %}" class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i> Voltar
+                    </a>
+                </div>
+            </form>
+        </div>
+        <!-- /.box -->
+    </div>
+</div>
+{% endblock %}

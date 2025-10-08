@@ -1,0 +1,118 @@
+{% extends "form_base.html" %}
+
+{% block title %}{{ title }} - Sistema de Corridas{% endblock %}
+
+{% block page_title %}{{ title }}{% endblock %}
+{% block page_subtitle %}Cadastro de motocicleta{% endblock %}
+
+{% block breadcrumb %}
+<li><a href="{{ url_for('index') }}"><i class="fa fa-dashboard"></i> Home</a></li>
+<li><a href="{{ url_for('motocicletas_list') }}">Motocicletas</a></li>
+<li class="active">{{ title }}</li>
+{% endblock %}
+
+{% block back_url %}{{ url_for('motocicletas_list') }}{% endblock %}
+
+{% block form_content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.marca.label(class="control-label required-field") }}
+            {{ form.marca(class="form-control", placeholder="Ex: Yamaha, Honda, Kawasaki") }}
+            {% if form.marca.errors %}
+                <span class="help-block text-red">{{ form.marca.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.modelo.label(class="control-label required-field") }}
+            {{ form.modelo(class="form-control", placeholder="Ex: YZF-R1, CBR1000RR") }}
+            {% if form.modelo.errors %}
+                <span class="help-block text-red">{{ form.modelo.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.ano.label(class="control-label required-field") }}
+            {{ form.ano(class="form-control", placeholder="Ex: 2023") }}
+            {% if form.ano.errors %}
+                <span class="help-block text-red">{{ form.ano.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.cilindrada.label(class="control-label required-field") }}
+            {{ form.cilindrada(class="form-control", placeholder="Ex: 1000") }}
+            {% if form.cilindrada.errors %}
+                <span class="help-block text-red">{{ form.cilindrada.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.tipo.label(class="control-label required-field") }}
+            {{ form.tipo(class="form-control") }}
+            {% if form.tipo.errors %}
+                <span class="help-block text-red">{{ form.tipo.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.numero_chassi.label(class="control-label required-field") }}
+            {{ form.numero_chassi(class="form-control", placeholder="Número do chassi") }}
+            {% if form.numero_chassi.errors %}
+                <span class="help-block text-red">{{ form.numero_chassi.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.placa.label(class="control-label required-field") }}
+            {{ form.placa(class="form-control", placeholder="Ex: ABC-1234") }}
+            {% if form.placa.errors %}
+                <span class="help-block text-red">{{ form.placa.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.cor.label(class="control-label") }}
+            {{ form.cor(class="form-control", placeholder="Ex: Azul, Vermelho") }}
+            {% if form.cor.errors %}
+                <span class="help-block text-red">{{ form.cor.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.peso_kg.label(class="control-label") }}
+            {{ form.peso_kg(class="form-control", placeholder="Peso em kg") }}
+            {% if form.peso_kg.errors %}
+                <span class="help-block text-red">{{ form.peso_kg.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.potencia_hp.label(class="control-label") }}
+            {{ form.potencia_hp(class="form-control", placeholder="Potência em HP") }}
+            {% if form.potencia_hp.errors %}
+                <span class="help-block text-red">{{ form.potencia_hp.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

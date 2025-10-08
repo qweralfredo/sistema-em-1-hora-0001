@@ -1,0 +1,121 @@
+{% extends "form_base.html" %}
+
+{% block title %}{{ title }} - Sistema de Corridas{% endblock %}
+
+{% block page_title %}{{ title }}{% endblock %}
+{% block page_subtitle %}Cadastro de piloto{% endblock %}
+
+{% block breadcrumb %}
+<li><a href="{{ url_for('index') }}"><i class="fa fa-dashboard"></i> Home</a></li>
+<li><a href="{{ url_for('pilotos_list') }}">Pilotos</a></li>
+<li class="active">{{ title }}</li>
+{% endblock %}
+
+{% block back_url %}{{ url_for('pilotos_list') }}{% endblock %}
+
+{% block form_content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.nome.label(class="control-label required-field") }}
+            {{ form.nome(class="form-control", placeholder="Digite o nome do piloto") }}
+            {% if form.nome.errors %}
+                <span class="help-block text-red">{{ form.nome.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.sobrenome.label(class="control-label required-field") }}
+            {{ form.sobrenome(class="form-control", placeholder="Digite o sobrenome do piloto") }}
+            {% if form.sobrenome.errors %}
+                <span class="help-block text-red">{{ form.sobrenome.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.data_nascimento.label(class="control-label required-field") }}
+            {{ form.data_nascimento(class="form-control") }}
+            {% if form.data_nascimento.errors %}
+                <span class="help-block text-red">{{ form.data_nascimento.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.nacionalidade.label(class="control-label required-field") }}
+            {{ form.nacionalidade(class="form-control", placeholder="Ex: Brasileiro") }}
+            {% if form.nacionalidade.errors %}
+                <span class="help-block text-red">{{ form.nacionalidade.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.categoria.label(class="control-label required-field") }}
+            {{ form.categoria(class="form-control") }}
+            {% if form.categoria.errors %}
+                <span class="help-block text-red">{{ form.categoria.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.numero_licenca.label(class="control-label required-field") }}
+            {{ form.numero_licenca(class="form-control", placeholder="Ex: BR001") }}
+            {% if form.numero_licenca.errors %}
+                <span class="help-block text-red">{{ form.numero_licenca.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.experiencia_anos.label(class="control-label") }}
+            {{ form.experiencia_anos(class="form-control", placeholder="Anos de experiência") }}
+            {% if form.experiencia_anos.errors %}
+                <span class="help-block text-red">{{ form.experiencia_anos.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.telefone.label(class="control-label") }}
+            {{ form.telefone(class="form-control", placeholder="(00) 00000-0000") }}
+            {% if form.telefone.errors %}
+                <span class="help-block text-red">{{ form.telefone.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.email.label(class="control-label") }}
+            {{ form.email(class="form-control", placeholder="piloto@email.com") }}
+            {% if form.email.errors %}
+                <span class="help-block text-red">{{ form.email.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            {{ form.endereco.label(class="control-label") }}
+            {{ form.endereco(class="form-control", rows="3", placeholder="Endereço completo do piloto") }}
+            {% if form.endereco.errors %}
+                <span class="help-block text-red">{{ form.endereco.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

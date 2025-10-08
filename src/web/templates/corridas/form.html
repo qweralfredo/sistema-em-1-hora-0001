@@ -1,0 +1,100 @@
+{% extends "form_base.html" %}
+
+{% block title %}{{ title }} - Sistema de Corridas{% endblock %}
+
+{% block page_title %}{{ title }}{% endblock %}
+{% block page_subtitle %}Cadastro de corrida{% endblock %}
+
+{% block breadcrumb %}
+<li><a href="{{ url_for('index') }}"><i class="fa fa-dashboard"></i> Home</a></li>
+<li><a href="{{ url_for('corridas_list') }}">Corridas</a></li>
+<li class="active">{{ title }}</li>
+{% endblock %}
+
+{% block back_url %}{{ url_for('corridas_list') }}{% endblock %}
+
+{% block form_content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="form-group">
+            {{ form.nome.label(class="control-label required-field") }}
+            {{ form.nome(class="form-control", placeholder="Nome da corrida") }}
+            {% if form.nome.errors %}
+                <span class="help-block text-red">{{ form.nome.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.data_hora_inicio.label(class="control-label required-field") }}
+            {{ form.data_hora_inicio(class="form-control", type="datetime-local") }}
+            {% if form.data_hora_inicio.errors %}
+                <span class="help-block text-red">{{ form.data_hora_inicio.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            {{ form.descricao.label(class="control-label") }}
+            {{ form.descricao(class="form-control", rows="3", placeholder="Descrição da corrida") }}
+            {% if form.descricao.errors %}
+                <span class="help-block text-red">{{ form.descricao.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.percurso_id.label(class="control-label required-field") }}
+            {{ form.percurso_id(class="form-control") }}
+            {% if form.percurso_id.errors %}
+                <span class="help-block text-red">{{ form.percurso_id.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.tipo_corrida.label(class="control-label required-field") }}
+            {{ form.tipo_corrida(class="form-control") }}
+            {% if form.tipo_corrida.errors %}
+                <span class="help-block text-red">{{ form.tipo_corrida.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.categoria.label(class="control-label required-field") }}
+            {{ form.categoria(class="form-control") }}
+            {% if form.categoria.errors %}
+                <span class="help-block text-red">{{ form.categoria.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.numero_max_participantes.label(class="control-label required-field") }}
+            {{ form.numero_max_participantes(class="form-control", placeholder="Máximo de participantes") }}
+            {% if form.numero_max_participantes.errors %}
+                <span class="help-block text-red">{{ form.numero_max_participantes.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.numero_voltas.label(class="control-label required-field") }}
+            {{ form.numero_voltas(class="form-control", placeholder="Número de voltas") }}
+            {% if form.numero_voltas.errors %}
+                <span class="help-block text-red">{{ form.numero_voltas.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

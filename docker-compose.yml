@@ -1,0 +1,191 @@
+services:
+  # Zookeeper para Kafka
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    hostname: zookeeper
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    volumes:
+      - zookeeper-data:/var/lib/zookeeper/data
+      - zookeeper-logs:/var/lib/zookeeper/log
+
+  # Kafka 4.0 (usando Confluent Platform)
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    hostname: kafka
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+      - "9997:9997"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper:2181'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_JMX_PORT: 9997
+      KAFKA_JMX_HOSTNAME: localhost
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+
+  # PostgreSQL
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_DB: racing_system
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # MinIO (S3 compatível)
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    restart: always
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    volumes:
+      - minio-data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  # Redis para Superset
+  redis:
+    image: redis:7
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  # Apache Superset
+  superset:
+    build:
+      context: ./docker/superset
+      dockerfile: Dockerfile
+    container_name: superset
+    restart: always
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_CONFIG_PATH: /app/superset_config.py
+      SUPERSET_SECRET_KEY: YOUR_OWN_RANDOM_GENERATED_SECRET_KEY
+      DATABASE_URL: postgresql://postgres:postgres123@postgres:5432/racing_system
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./config/superset_config.py:/app/superset_config.py
+      - superset-data:/app/superset_home
+
+  # Web Application
+  web-app:
+    build:
+      context: ./src/web
+      dockerfile: Dockerfile
+    container_name: web-app
+    restart: always
+    depends_on:
+      - postgres
+      - kafka
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://admin:admin123@postgres:5432/racing_db
+      KAFKA_BROKER_URL: kafka:9092
+      FLASK_ENV: production
+    volumes:
+      - ./data/uploads:/app/uploads
+    networks:
+      - racing-network
+
+  # Data Ingestion
+  data-ingestion:
+    build:
+      context: ./src/ingestion
+      dockerfile: Dockerfile
+    container_name: data-ingestion
+    restart: always
+    depends_on:
+      - postgres
+      - kafka
+    environment:
+      DATABASE_URL: postgresql://admin:admin123@postgres:5432/racing_db
+      KAFKA_BROKER_URL: kafka:9092
+      PYTHONUNBUFFERED: 1
+    networks:
+      - racing-network
+
+  # C# Processing Service
+  racing-processor:
+    build:
+      context: ./src/processing
+      dockerfile: Dockerfile
+    container_name: racing-processor
+    restart: always
+    depends_on:
+      - postgres
+      - kafka
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__ConnectionString: "Host=postgres;Port=5432;Database=racing_db;Username=admin;Password=admin123"
+      Kafka__BootstrapServers: "kafka:9092"
+      Kafka__GroupId: "racing-processor"
+      Kafka__ConsumerTopics: "racing-events,pilot-events,motorcycle-events"
+      DuckDB__DatabasePath: "/app/data/analytics.duckdb"
+      DuckDB__TempDirectory: "/app/temp"
+    volumes:
+      - ./data/analytics:/app/data
+      - ./data/temp:/app/temp
+    networks:
+      - racing-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres-data:
+  kafka-data:
+  zookeeper-data:
+  zookeeper-logs:
+  minio-data:
+  redis-data:
+  superset-data:
+  processing-data:
+
+networks:
+  racing-network:
+    driver: bridge

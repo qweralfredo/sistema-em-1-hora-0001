@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Pilotos - Sistema de Corridas{% endblock %}
+
+{% block page_title %}Pilotos{% endblock %}
+{% block page_subtitle %}Gestão de pilotos{% endblock %}
+
+{% block breadcrumb %}
+<li><a href="{{ url_for('index') }}"><i class="fa fa-dashboard"></i> Home</a></li>
+<li class="active">Pilotos</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xs-12">
+        <div class="box">
+            <div class="box-header">
+                <h3 class="box-title">Lista de Pilotos</h3>
+                <div class="box-tools">
+                    <a href="{{ url_for('pilotos_create') }}" class="btn btn-primary btn-sm">
+                        <i class="fa fa-plus"></i> Novo Piloto
+                    </a>
+                </div>
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body table-responsive no-padding">
+                <table class="table table-hover">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Nacionalidade</th>
+                        <th>Categoria</th>
+                        <th>Licença</th>
+                        <th>Experiência</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                    {% for piloto in pilotos %}
+                    <tr>
+                        <td>{{ piloto.nome }} {{ piloto.sobrenome }}</td>
+                        <td>{{ piloto.nacionalidade }}</td>
+                        <td>
+                            {% if piloto.categoria == 'Elite' %}
+                                <span class="label label-danger">{{ piloto.categoria }}</span>
+                            {% elif piloto.categoria == 'Profissional' %}
+                                <span class="label label-warning">{{ piloto.categoria }}</span>
+                            {% elif piloto.categoria == 'Intermediário' %}
+                                <span class="label label-info">{{ piloto.categoria }}</span>
+                            {% else %}
+                                <span class="label label-success">{{ piloto.categoria }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ piloto.numero_licenca }}</td>
+                        <td>{{ piloto.experiencia_anos or 0 }} anos</td>
+                        <td>
+                            {% if piloto.status == 'ATIVO' %}
+                                <span class="label label-success">Ativo</span>
+                            {% elif piloto.status == 'INATIVO' %}
+                                <span class="label label-default">Inativo</span>
+                            {% else %}
+                                <span class="label label-warning">{{ piloto.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="btn btn-xs btn-info" title="Visualizar">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                            <button class="btn btn-xs btn-warning" title="Editar">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button class="btn btn-xs btn-danger" title="Excluir">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            <p class="text-muted">
+                                <i class="fa fa-info-circle"></i>
+                                Nenhum piloto cadastrado ainda.
+                                <a href="{{ url_for('pilotos_create') }}">Clique aqui para cadastrar o primeiro piloto.</a>
+                            </p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+</div>
+{% endblock %}

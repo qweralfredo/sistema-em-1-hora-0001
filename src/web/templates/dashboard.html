@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Sistema de Corridas{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Visão geral do sistema{% endblock %}
+
+{% block content %}
+<!-- Small boxes (Stat box) -->
+<div class="row">
+    <div class="col-lg-3 col-xs-6">
+        <!-- small box -->
+        <div class="small-box bg-aqua">
+            <div class="inner">
+                <h3>{{ stats.pilotos or 0 }}</h3>
+                <p>Pilotos Ativos</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-person"></i>
+            </div>
+            <a href="{{ url_for('pilotos_list') }}" class="small-box-footer">
+                Mais informações <i class="fa fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-xs-6">
+        <!-- small box -->
+        <div class="small-box bg-green">
+            <div class="inner">
+                <h3>{{ stats.motocicletas or 0 }}</h3>
+                <p>Motocicletas Disponíveis</p>
+            </div>
+            <div class="icon">
+                <i class="fa fa-motorcycle"></i>
+            </div>
+            <a href="{{ url_for('motocicletas_list') }}" class="small-box-footer">
+                Mais informações <i class="fa fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-xs-6">
+        <!-- small box -->
+        <div class="small-box bg-yellow">
+            <div class="inner">
+                <h3>{{ stats.corridas or 0 }}</h3>
+                <p>Corridas Ativas</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-flag"></i>
+            </div>
+            <a href="{{ url_for('corridas_list') }}" class="small-box-footer">
+                Mais informações <i class="fa fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-xs-6">
+        <!-- small box -->
+        <div class="small-box bg-red">
+            <div class="inner">
+                <h3>{{ stats.percursos or 0 }}</h3>
+                <p>Percursos Cadastrados</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-location"></i>
+            </div>
+            <a href="{{ url_for('percursos_list') }}" class="small-box-footer">
+                Mais informações <i class="fa fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Main row -->
+<div class="row">
+    <!-- Left col -->
+    <section class="col-lg-7 connectedSortable">
+        <!-- Custom tabs (Charts with tabs)-->
+        <div class="nav-tabs-custom">
+            <ul class="nav nav-tabs pull-right">
+                <li class="active"><a href="#revenue-chart" data-toggle="tab">Visão Geral</a></li>
+                <li class="pull-left header"><i class="fa fa-inbox"></i> Sistema</li>
+            </ul>
+            <div class="tab-content no-padding">
+                <div class="chart tab-pane active" id="revenue-chart" style="position: relative; height: 300px;">
+                    <div class="info-box bg-blue">
+                        <span class="info-box-icon"><i class="fa fa-flag-checkered"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Sistema de Corridas</span>
+                            <span class="info-box-number">Ativo</span>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 100%"></div>
+                            </div>
+                            <span class="progress-description">
+                                Sistema funcionando normalmente
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-box">
+                                <span class="info-box-icon bg-green"><i class="fa fa-database"></i></span>
+                                <div class="info-box-content">
+                                    <span class="info-box-text">PostgreSQL</span>
+                                    <span class="info-box-number">Conectado</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="info-box">
+                                <span class="info-box-icon bg-yellow"><i class="fa fa-exchange"></i></span>
+                                <div class="info-box-content">
+                                    <span class="info-box-text">Kafka</span>
+                                    <span class="info-box-number">Ativo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat box -->
+        <div class="box box-success">
+            <div class="box-header">
+                <i class="fa fa-comments-o"></i>
+                <h3 class="box-title">Ações Rápidas</h3>
+            </div>
+            <div class="box-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('pilotos_create') }}" class="btn btn-primary btn-block">
+                            <i class="fa fa-plus"></i> Novo Piloto
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('motocicletas_create') }}" class="btn btn-success btn-block">
+                            <i class="fa fa-plus"></i> Nova Motocicleta
+                        </a>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('percursos_create') }}" class="btn btn-warning btn-block">
+                            <i class="fa fa-plus"></i> Novo Percurso
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('corridas_create') }}" class="btn btn-danger btn-block">
+                            <i class="fa fa-plus"></i> Nova Corrida
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Right col -->
+    <section class="col-lg-5 connectedSortable">
+        <!-- Calendar -->
+        <div class="box box-solid bg-green-gradient">
+            <div class="box-header">
+                <i class="fa fa-calendar"></i>
+                <h3 class="box-title">Funcionalidades do Sistema</h3>
+            </div>
+            <div class="box-body no-padding">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <tr>
+                            <th style="width: 10px">#</th>
+                            <th>Funcionalidade</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td>1.</td>
+                            <td>Cadastro de Pilotos</td>
+                            <td><span class="badge bg-green">Ativo</span></td>
+                        </tr>
+                        <tr>
+                            <td>2.</td>
+                            <td>Gestão de Motocicletas</td>
+                            <td><span class="badge bg-green">Ativo</span></td>
+                        </tr>
+                        <tr>
+                            <td>3.</td>
+                            <td>Controle de Percursos</td>
+                            <td><span class="badge bg-green">Ativo</span></td>
+                        </tr>
+                        <tr>
+                            <td>4.</td>
+                            <td>Organização de Corridas</td>
+                            <td><span class="badge bg-green">Ativo</span></td>
+                        </tr>
+                        <tr>
+                            <td>5.</td>
+                            <td>Ingestão de Dados</td>
+                            <td><span class="badge bg-yellow">Processando</span></td>
+                        </tr>
+                        <tr>
+                            <td>6.</td>
+                            <td>Processamento Tempo Real</td>
+                            <td><span class="badge bg-yellow">Processando</span></td>
+                        </tr>
+                        <tr>
+                            <td>7.</td>
+                            <td>Dashboard BI</td>
+                            <td><span class="badge bg-blue">Disponível</span></td>
+                        </tr>
+                        <tr>
+                            <td>8.</td>
+                            <td>Importação em Massa</td>
+                            <td><span class="badge bg-blue">Disponível</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Solid boxes -->
+        <div class="box box-solid bg-teal-gradient">
+            <div class="box-header">
+                <i class="fa fa-th"></i>
+                <h3 class="box-title">Informações do Sistema</h3>
+            </div>
+            <div class="box-body border-radius-none">
+                <div class="chart" id="line-chart" style="height: 250px;">
+                    <div class="callout callout-info">
+                        <h4>Sistema de Processamento em 1 Hora</h4>
+                        <p>
+                            Sistema completo para gerenciamento de corridas de motocicletas com 
+                            processamento em tempo real, ingestão de dados via Kafka e 
+                            BI integrado com DuckDB e Apache Superset.
+                        </p>
+                    </div>
+                    
+                    <div class="callout callout-warning">
+                        <h4>Tecnologias Utilizadas</h4>
+                        <ul>
+                            <li><strong>Python:</strong> Camada de ingestão de dados</li>
+                            <li><strong>Flask:</strong> Aplicação web</li>
+                            <li><strong>Kafka:</strong> Message bus</li>
+                            <li><strong>PostgreSQL:</strong> Banco de dados principal</li>
+                            <li><strong>C#:</strong> Processamento de dados</li>
+                            <li><strong>MinIO:</strong> Armazenamento S3</li>
+                            <li><strong>DuckDB + Superset:</strong> BI embarcado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

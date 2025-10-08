@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Percursos - Sistema de Corridas{% endblock %}
+
+{% block page_title %}Percursos{% endblock %}
+{% block page_subtitle %}Gestão de percursos{% endblock %}
+
+{% block breadcrumb %}
+<li><a href="{{ url_for('index') }}"><i class="fa fa-dashboard"></i> Home</a></li>
+<li class="active">Percursos</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xs-12">
+        <div class="box">
+            <div class="box-header">
+                <h3 class="box-title">Lista de Percursos</h3>
+                <div class="box-tools">
+                    <a href="{{ url_for('percursos_create') }}" class="btn btn-primary btn-sm">
+                        <i class="fa fa-plus"></i> Novo Percurso
+                    </a>
+                </div>
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body table-responsive no-padding">
+                <table class="table table-hover">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Distância</th>
+                        <th>Dificuldade</th>
+                        <th>Terreno</th>
+                        <th>Localização</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                    {% for percurso in percursos %}
+                    <tr>
+                        <td><strong>{{ percurso.nome }}</strong></td>
+                        <td>{{ "%.2f"|format(percurso.distancia_km) }} km</td>
+                        <td>
+                            {% if percurso.dificuldade == 'EXTREMO' %}
+                                <span class="label label-danger">Extremo</span>
+                            {% elif percurso.dificuldade == 'DIFICIL' %}
+                                <span class="label label-warning">Difícil</span>
+                            {% elif percurso.dificuldade == 'MEDIO' %}
+                                <span class="label label-info">Médio</span>
+                            {% else %}
+                                <span class="label label-success">Fácil</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if percurso.tipo_terreno == 'Asfalto' %}
+                                <span class="badge bg-black">{{ percurso.tipo_terreno }}</span>
+                            {% elif percurso.tipo_terreno == 'Terra' %}
+                                <span class="badge bg-orange">{{ percurso.tipo_terreno }}</span>
+                            {% else %}
+                                <span class="badge bg-purple">{{ percurso.tipo_terreno }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ percurso.cidade }}, {{ percurso.estado }}</td>
+                        <td>
+                            {% if percurso.status == 'ATIVO' %}
+                                <span class="label label-success">Ativo</span>
+                            {% elif percurso.status == 'MANUTENCAO' %}
+                                <span class="label label-warning">Manutenção</span>
+                            {% else %}
+                                <span class="label label-default">{{ percurso.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="btn btn-xs btn-info" title="Visualizar">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                            <button class="btn btn-xs btn-warning" title="Editar">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button class="btn btn-xs btn-danger" title="Excluir">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            <p class="text-muted">
+                                <i class="fa fa-info-circle"></i>
+                                Nenhum percurso cadastrado ainda.
+                                <a href="{{ url_for('percursos_create') }}">Clique aqui para cadastrar o primeiro percurso.</a>
+                            </p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "form_base.html" %}
+
+{% block title %}{{ title }} - Sistema de Corridas{% endblock %}
+
+{% block page_title %}{{ title }}{% endblock %}
+{% block page_subtitle %}Cadastro de percurso{% endblock %}
+
+{% block breadcrumb %}
+<li><a href="{{ url_for('index') }}"><i class="fa fa-dashboard"></i> Home</a></li>
+<li><a href="{{ url_for('percursos_list') }}">Percursos</a></li>
+<li class="active">{{ title }}</li>
+{% endblock %}
+
+{% block back_url %}{{ url_for('percursos_list') }}{% endblock %}
+
+{% block form_content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="form-group">
+            {{ form.nome.label(class="control-label required-field") }}
+            {{ form.nome(class="form-control", placeholder="Nome do percurso") }}
+            {% if form.nome.errors %}
+                <span class="help-block text-red">{{ form.nome.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.distancia_km.label(class="control-label required-field") }}
+            {{ form.distancia_km(class="form-control", placeholder="Distância em km") }}
+            {% if form.distancia_km.errors %}
+                <span class="help-block text-red">{{ form.distancia_km.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            {{ form.descricao.label(class="control-label") }}
+            {{ form.descricao(class="form-control", rows="3", placeholder="Descrição do percurso") }}
+            {% if form.descricao.errors %}
+                <span class="help-block text-red">{{ form.descricao.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.dificuldade.label(class="control-label required-field") }}
+            {{ form.dificuldade(class="form-control") }}
+            {% if form.dificuldade.errors %}
+                <span class="help-block text-red">{{ form.dificuldade.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form.tipo_terreno.label(class="control-label required-field") }}
+            {{ form.tipo_terreno(class="form-control") }}
+            {% if form.tipo_terreno.errors %}
+                <span class="help-block text-red">{{ form.tipo_terreno.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            {{ form.local.label(class="control-label required-field") }}
+            {{ form.local(class="form-control", placeholder="Ex: Autódromo José Carlos Pace") }}
+            {% if form.local.errors %}
+                <span class="help-block text-red">{{ form.local.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.cidade.label(class="control-label required-field") }}
+            {{ form.cidade(class="form-control", placeholder="Cidade") }}
+            {% if form.cidade.errors %}
+                <span class="help-block text-red">{{ form.cidade.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.estado.label(class="control-label required-field") }}
+            {{ form.estado(class="form-control", placeholder="Estado") }}
+            {% if form.estado.errors %}
+                <span class="help-block text-red">{{ form.estado.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form.pais.label(class="control-label required-field") }}
+            {{ form.pais(class="form-control", placeholder="País") }}
+            {% if form.pais.errors %}
+                <span class="help-block text-red">{{ form.pais.errors[0] }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

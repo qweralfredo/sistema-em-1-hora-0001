@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Motocicletas - Sistema de Corridas{% endblock %}
+
+{% block page_title %}Motocicletas{% endblock %}
+{% block page_subtitle %}Gestão de motocicletas{% endblock %}
+
+{% block breadcrumb %}
+<li><a href="{{ url_for('index') }}"><i class="fa fa-dashboard"></i> Home</a></li>
+<li class="active">Motocicletas</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xs-12">
+        <div class="box">
+            <div class="box-header">
+                <h3 class="box-title">Lista de Motocicletas</h3>
+                <div class="box-tools">
+                    <a href="{{ url_for('motocicletas_create') }}" class="btn btn-primary btn-sm">
+                        <i class="fa fa-plus"></i> Nova Motocicleta
+                    </a>
+                </div>
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body table-responsive no-padding">
+                <table class="table table-hover">
+                    <tr>
+                        <th>Marca/Modelo</th>
+                        <th>Ano</th>
+                        <th>Cilindrada</th>
+                        <th>Tipo</th>
+                        <th>Placa</th>
+                        <th>Proprietário</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                    {% for moto in motocicletas %}
+                    <tr>
+                        <td><strong>{{ moto.marca }}</strong> {{ moto.modelo }}</td>
+                        <td>{{ moto.ano }}</td>
+                        <td>{{ moto.cilindrada }}cc</td>
+                        <td>
+                            {% if moto.tipo == 'Sport' %}
+                                <span class="label label-danger">{{ moto.tipo }}</span>
+                            {% elif moto.tipo == 'Adventure' %}
+                                <span class="label label-warning">{{ moto.tipo }}</span>
+                            {% else %}
+                                <span class="label label-info">{{ moto.tipo }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ moto.placa }}</td>
+                        <td>{{ moto.proprietario_nome or 'Sem proprietário' }}</td>
+                        <td>
+                            {% if moto.status == 'DISPONIVEL' %}
+                                <span class="label label-success">Disponível</span>
+                            {% elif moto.status == 'EM_USO' %}
+                                <span class="label label-warning">Em Uso</span>
+                            {% elif moto.status == 'MANUTENCAO' %}
+                                <span class="label label-danger">Manutenção</span>
+                            {% else %}
+                                <span class="label label-default">{{ moto.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="btn btn-xs btn-info" title="Visualizar">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                            <button class="btn btn-xs btn-warning" title="Editar">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button class="btn btn-xs btn-danger" title="Excluir">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center">
+                            <p class="text-muted">
+                                <i class="fa fa-info-circle"></i>
+                                Nenhuma motocicleta cadastrada ainda.
+                                <a href="{{ url_for('motocicletas_create') }}">Clique aqui para cadastrar a primeira motocicleta.</a>
+                            </p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+</div>
+{% endblock %}
